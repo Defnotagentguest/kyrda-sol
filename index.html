@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Kyrda Sol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">Kyrda Sol</h2>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">Design</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="search">
+                <input class="srch" type="search" placeholder="Type to text">
+                <a href="#"><button class="btn">Search</button></a>
+            </div>
+        </div> <!-- closes .navbar -->
+
+        <div class="content">
+            <h1>Newsletter production<br><span>Journalism</span><br>All in one place</h1>
+            <p class="par">
+                Do you have great journalistic skills? Well, Kyrda Sol needs you!<br>
+                Be a journalist for Kyrda Sol and make posts inside Kyrda Sol.<br>
+                Fill out the form by clicking "Join us".
+            </p>
+
+            <button class="cn"><a href="#">Join us</a></button>
+
+            <img class="img" src="kyrdasoloverlay.png" alt="Kyrda Sol">
+        </div> <!-- closes .content -->
+
+        <div class="section">
+            <div class="section-text">
+                <h2>Latest News</h2>
+                <p class="archive-text">Read our latest issue or browse past editions in the archive.</p>
+                <a class="archive-btn" href="archive.html">View Archive</a>
+            </div>
+
+            <div class="section-preview">
+                <a href="kyrda sol 2nd edition.pdf" target="_blank">
+                    <canvas id="pdf-preview"></canvas>
+                </a>
+            </div>
+        </div> <!-- closes .section -->
+    </div> <!-- closes .main -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        const url = 'kyrda sol 2nd edition.pdf';
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        pdfjsLib.getDocument(url).promise.then(pdf => {
+            return pdf.getPage(1);
+        }).then(page => {
+            const viewport = page.getViewport({ scale: 1 });
+            const canvas = document.getElementById('pdf-preview');
+            const context = canvas.getContext('2d');
+
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+
+            return page.render({
+                canvasContext: context,
+                viewport: viewport
+            }).promise;
+        });
+    </script>
+
+    <div class="wip-banner">
+        Website in progress!!! some links and features are still being built.
+    </div>
+</body>
+</html>
